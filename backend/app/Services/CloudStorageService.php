@@ -89,6 +89,29 @@ class CloudStorageService
             return $file->store("{$folder}/" . ($filename ?: Str::random(8)), 'public');
         }
 
-        return $file;
+        // $file berupa path file sementara (mis. C:\Users\...\Temp\fin9114.tmp).
+        // File sementara itu dihapus oleh pemanggil (@unlink), jadi isinya HARUS disalin
+        // ke disk 'public' dan yang dikembalikan adalah path relatif, bukan path temp.
+        $content = is_file($file) ? file_get_contents($file) : false;
+        if ($content === false) {
+            throw new \RuntimeException('File sementara tidak bisa dibaca: ' . $file);
+        }
+
+        $mime = @mime_content_type($file) ?: 'image/jpeg';
+        $ext = match ($mime) {
+            'image/png' => 'png',
+            'image/webp' => 'webp',
+            'image/gif' => 'gif',
+            'image/svg+xml' => 'svg',
+            default => 'jpg',
+        };
+
+        // Suffix unik supaya retake/render ulang tidak tertahan cache browser
+        $name = ($filename ?: Str::random(12)) . '-' . Str::random(6) . '.' . $ext;
+        $relativePath = trim($folder, '/') . '/' . $name;
+
+        Storage::disk('public')->put($relativePath, $content);
+
+        return $relativePath;
     }
 }
