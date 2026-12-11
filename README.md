@@ -209,7 +209,7 @@ Sistem **PixelBooth** dirancang modular sehingga dapat dihubungkan dengan berbag
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/nandaRssa/PixelBooth.git
+git clone https://github.com/fikihryn/PixelBooth.git
 cd PixelBooth
 ```
 
@@ -270,4 +270,4 @@ Untuk menjalankan PixelBooth secara online agar dapat diakses dari luar:
 
 ## 📄 Lisensi & Pengembang
 
-Dikembangkan dengan ❤️ oleh **[Nanda Raissa](https://github.com/nandaRssa)** — Sistem Photobooth Profesional Full-Stack.
+Dikembangkan dengan ❤️ oleh **[Fiki Haryono](https://github.com/fikihryn)** — Sistem Photobooth Profesional Full-Stack.
